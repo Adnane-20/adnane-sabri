@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dossier patient</h2>
+
+<table class="table table-bordered">
+    <tr><th>Nom</th><td>{{ patient.nom }}</td></tr>
+    <tr><th>Prénom</th><td>{{ patient.prenom }}</td></tr>
+    <tr><th>Maladie</th><td>{{ patient.maladie.nom_pathologie }}</td></tr>
+    <tr><th>Gravité</th><td>{{ patient.maladie.gravite }}</td></tr>
+    <tr><th>Médecin assigné</th><td>{{ patient.medecin_assigne.prenom }} {{ patient.medecin_assigne.nom }}</td></tr>
+    <tr><th>Spécialité</th><td>{{ patient.medecin_assigne.specialite }}</td></tr>
+    <tr><th>Date visite</th><td>{{ patient.date_visite }}</td></tr>
+</table>
+
+<h4>Historique des consultations</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Date consultation</th>
+        <th>Médecin</th>
+        <th>Diagnostic</th>
+        <th>Observation</th>
+    </tr>
+
+    {% for consultation in consultations %}
+    <tr>
+        <td>{{ consultation.date_consultation }}</td>
+        <td>{{ consultation.medecin.prenom }} {{ consultation.medecin.nom }}</td>
+        <td>{{ consultation.maladie.nom_pathologie }}</td>
+        <td>{{ consultation.observation }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="text-center">Aucune consultation enregistrée.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/patients/" class="btn btn-secondary">Retour</a>
+
+{% endblock %}

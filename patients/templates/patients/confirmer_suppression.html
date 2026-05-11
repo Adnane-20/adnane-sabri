@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Supprimer un patient</h2>
+
+<p>Voulez-vous vraiment supprimer le patient : <strong>{{ patient.prenom }} {{ patient.nom }}</strong> ?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a href="/patients/" class="btn btn-secondary">Annuler</a>
+</form>
+
+{% endblock %}

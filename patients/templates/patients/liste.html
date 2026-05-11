@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Liste des patients</h2>
+
+<form method="GET" class="row mb-3">
+    <div class="col-md-4">
+        <input type="text" name="recherche" class="form-control"
+               placeholder="Rechercher par nom"
+               value="{{ recherche|default:'' }}">
+    </div>
+
+    <div class="col-md-3">
+        <select name="maladie" class="form-control">
+            <option value="">Toutes les maladies</option>
+            {% for maladie in maladies %}
+            <option value="{{ maladie.id }}" {% if maladie_selectionnee == maladie.id|stringformat:"s" %}selected{% endif %}>
+                {{ maladie.nom_pathologie }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select name="medecin" class="form-control">
+            <option value="">Tous les médecins</option>
+            {% for medecin in medecins %}
+            <option value="{{ medecin.id }}" {% if medecin_selectionne == medecin.id|stringformat:"s" %}selected{% endif %}>
+                {{ medecin.prenom }} {{ medecin.nom }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Filtrer</button>
+    </div>
+</form>
+
+<a href="/patients/ajouter/" class="btn btn-success mb-3">Ajouter un patient</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Maladie</th>
+        <th>Médecin assigné</th>
+        <th>Date visite</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for patient in patients %}
+    <tr>
+        <td>{{ patient.nom }}</td>
+        <td>{{ patient.prenom }}</td>
+        <td>{{ patient.maladie.nom_pathologie }}</td>
+        <td>{{ patient.medecin_assigne.prenom }} {{ patient.medecin_assigne.nom }}</td>
+        <td>{{ patient.date_visite }}</td>
+        <td>
+            <a href="/patients/{{ patient.id }}/" class="btn btn-primary btn-sm">Détail</a>
+            <a href="/patients/modifier/{{ patient.id }}/" class="btn btn-warning btn-sm">Modifier</a>
+            <a href="/patients/supprimer/{{ patient.id }}/" class="btn btn-danger btn-sm">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center">Aucun patient trouvé.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
